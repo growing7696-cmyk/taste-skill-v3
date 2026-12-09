@@ -1,6 +1,6 @@
 ---
 name: design-taste-brutalist
-description: Neo-brutalist frontend skill for landing pages, portfolios, and campaigns that need to look loud, raw, and deliberately unpolished. Forks the taste-skill engine (active Layout Casting, real block library, multi-variant mode, measured performance gate) but inverts the aesthetic: hard edges, thick black borders, flat fluorescent color, system and monospace type, brutal contrast. This is the anti-polish counterpart to the base skill, not a refinement of it. Use when the brief wants attitude, not elegance.
+description: "Neo-brutalist frontend skill for landing pages, portfolios, and campaigns that need to look loud, raw, and deliberately unpolished. Forks the taste-skill engine (active Layout Casting, real block library, multi-variant mode, measured performance gate) but inverts the aesthetic: hard edges, thick black borders, flat fluorescent color, system and monospace type, brutal contrast. This is the anti-polish counterpart to the base skill, not a refinement of it. Use when the brief wants attitude, not elegance."
 ---
 
 # tasteskill: Anti-Slop Frontend Skill

@@ -8,6 +8,7 @@
 - The GPT and Codex package now installs as `design-taste-frontend-v3-gpt`. It shared the engine's name, so `--skill design-taste-frontend-v3` could install it into Claude Code. `npm run check` now fails on any duplicate skill name.
 - Skills reference `taste-core` by its installed name; `skills/_core/...` paths do not exist after install.
 - Verification gates explain how to run outside this repo, where `npm run verify:*` does not exist.
+- `taste-brandkit` and `taste-brutal` were skipped by the installer: their descriptions held an unquoted `: `, which is invalid YAML. Both are quoted now, and `npm run check` fails on that pattern.
 - Removed Outfit, Playfair Display, Cormorant Garamond, and IBM Plex Mono from the engine's suggested faces.
 
 ## v4.0.0

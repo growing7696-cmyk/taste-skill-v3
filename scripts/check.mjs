@@ -155,6 +155,12 @@ section("5. Skill frontmatter");
     const desc = fm[1].match(/^description:\s*(.+)$/m)?.[1]?.trim();
     if (!name) { fail(`${pkg.dir}: frontmatter has no name`); continue; }
     if (!desc || desc.length < 40) { fail(`${pkg.dir}: description missing or too short to trigger reliably`); continue; }
+    // Strict YAML parsers (the skills installer) reject ": " inside an unquoted scalar, and skip the skill.
+    const unsafe = fm[1].split("\n").find((l) => {
+      const v = l.match(/^[A-Za-z_-]+:\s+(.+)$/)?.[1];
+      return v && !/^["'|>]/.test(v) && /:\s/.test(v);
+    });
+    if (unsafe) { fail(`${pkg.dir}: unquoted ": " in frontmatter breaks YAML parsers, quote the value: ${unsafe.slice(0, 60)}`); continue; }
     // Installers resolve `--skill <name>`, so two packages with one name install the wrong one.
     if (names.has(name)) { fail(`${pkg.dir}: duplicate skill name "${name}" (also in ${names.get(name)})`); continue; }
     names.set(name, pkg.dir);

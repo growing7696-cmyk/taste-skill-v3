@@ -1,6 +1,6 @@
 ---
 name: taste-brandkit
-description: Asset skill for brand identity work. The logo is built as vector geometry rather than generated as a raster image, generated imagery is reserved for mood and application boards, and the deliverable is a usable kit: SVG logo set, measured color tokens, licensed type, clearspace and minimum sizes, usage rules, and a trademark-risk checklist that never claims a mark is cleared.
+description: "Asset skill for brand identity work. The logo is built as vector geometry rather than generated as a raster image, generated imagery is reserved for mood and application boards, and the deliverable is a usable kit: SVG logo set, measured color tokens, licensed type, clearspace and minimum sizes, usage rules, and a trademark-risk checklist that never claims a mark is cleared."
 ---
 
 # taste-brandkit: Identity Deliverables, Not Identity Pictures
