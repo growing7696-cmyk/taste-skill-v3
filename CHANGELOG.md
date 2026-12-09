@@ -8,6 +8,7 @@
 - `prompts/greenfield.md` asks for real material (facts only the product can claim, real assets, real voice), references with the one thing to take from each, and a signature moment, and runs the look-and-fix step.
 - `prompts/redesign.md` asks what makes the brand recognizable today plus the same real material and references, captures before screenshots in the audit, and runs look-and-fix against them.
 - `prompts/variants-and-perf.md` asks for the same real material, compares the three drafts by screenshot, runs one look-and-fix round per draft, and a full one on the chosen variant.
+- `taste-brutal`'s three prompts match the new ones, name `design-taste-brutalist` instead of the engine, ask for the brutal mode, and say what counts as AI-generated in a brutalist build.
 
 ### Fixed
 
