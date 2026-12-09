@@ -1,11 +1,11 @@
 ---
 name: taste-brandkit
-description: Asset skill for brand identity work. The logo is built as vector geometry rather than generated as a raster image, generated imagery is reserved for mood and application boards, and the deliverable is a usable kit: SVG logo set, measured color tokens, licensed type, clearspace and minimum sizes, usage rules, and a trademark-risk checklist that never claims a mark is cleared.
+description: "Asset skill for brand identity work. The logo is built as vector geometry rather than generated as a raster image, generated imagery is reserved for mood and application boards, and the deliverable is a usable kit: SVG logo set, measured color tokens, licensed type, clearspace and minimum sizes, usage rules, and a trademark-risk checklist that never claims a mark is cleared."
 ---
 
 # taste-brandkit: Identity Deliverables, Not Identity Pictures
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 
 The previous version produced beautiful single-image brand worlds. As a mood exercise that works. As a brand kit it fails in four specific ways, all of which are fixed here: a generated raster logo cannot be used, small sizes fall apart, the type has no license status, and nobody checked whether the mark collides with an existing one.

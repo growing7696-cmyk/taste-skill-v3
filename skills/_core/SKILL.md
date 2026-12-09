@@ -23,9 +23,11 @@ Skills in this family are typed. The type decides how many can be active at once
 | Style | `taste-minimal`, `taste-soft`, `taste-brutal` | at most 1 |
 | Workflow | `taste-redesign`, `taste-image-to-code`, `taste-output` | any number |
 | Asset | `taste-imagegen-web`, `taste-imagegen-mobile`, `taste-brandkit` | any number, budget-gated |
-| Export | `taste-stitch`, `design-taste-frontend-v3` GPT package | at most 1 |
+| Export | `taste-stitch`, `design-taste-frontend-v3-gpt` (GPT and Codex package) | at most 1 |
 
 **One style skill per build. This is a hard rule.** `taste-minimal` wants flat surfaces and hairline borders. `taste-soft` wants nested bezels and layered elevation. `taste-brutal` wants hard edges and raw contrast. Loading two of them does not average them, it produces a page that argues with itself. If two style skills look applicable, name the one you are using in the output header and say in one line why the other lost.
+
+Skills outside this family that run their own full design process, such as `impeccable`, are not a layer here. Section 10 decides who owns the task when one is loaded.
 
 The engine (`design-taste-frontend-v3`) owns process: design read, dials, layout cast, pre-flight. Style skills own surface: color, type, depth, corner, motion feel. A style skill never redefines the process, and the engine never dictates surface. When a style skill and the engine appear to collide, it is almost always a surface question and the style skill wins (see the ladder below).
 
@@ -174,6 +176,8 @@ A checklist the model ticks about its own work is not verification. These gates 
 | **G2 Accessibility** | Any page build | `scripts/verify/a11y.mjs` (axe-core) | Zero serious or critical violations. Zero, not "few" |
 | **G3 Performance** | FINAL builds only | `scripts/verify/lighthouse.mjs` | Performance >= 90, Accessibility >= 95, Best Practices >= 95, SEO >= 95 |
 
+**Outside this repo.** The `npm run verify:*` scripts live in the taste-skill-v3 repo, not in the user's project, so they usually do not exist where the build happens. In that case: run them by path (`node <taste-skill-v3>/scripts/verify/a11y.mjs --url ...`) if the repo is checked out; otherwise run G1 with the agent's own browser tool (load the page at 390, 768, 1280, and 1536, compare `document.documentElement.scrollWidth` to the viewport, and look at each screenshot) and G2 by injecting axe-core into the page from that browser. Only when neither is possible is the gate DEFERRED.
+
 ### 6.A Honest reporting is HARD
 
 - Report real numbers, from a real run, on a production build. Never a dev server.
@@ -219,8 +223,43 @@ The full routing table, including the mixed cases (a marketing page with one emb
 Every other skill in this family carries this line near the top of its SKILL.md:
 
 ```text
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 ```
 
 If a skill in this family does not carry that line, it has not been updated to this contract and its bans should be read as PREFERENCE until it is.
+
+---
+
+## 10. RUNNING NEXT TO IMPECCABLE (or Any Other Full Design Skill)
+
+`impeccable` is a complete design system of its own: discovery questions, a dice-rolled direction, a decision page, comps, a direction contract, and a finish review. Its trigger covers landing pages, so a request like "build a landing page" loads both. With no rule between them, the agent runs half of each process and the result swings from run to run. This section is that rule. It applies the same way to any other skill that owns a full design process.
+
+### 10.A One owner per task
+
+| Task | Owner | What the other skill does |
+| --- | --- | --- |
+| New marketing page, portfolio, launch page, or a redesign of one (impeccable's Persuade or Experience mode) | taste engine | impeccable does not run `new-work`, `concept-seed`, the decision page, or the comp round. Its `craft-floor.md` checks still apply as a QC list, resolved by 10.B |
+| The user names an impeccable command (`polish`, `critique`, `audit`, `harden`, `adapt`, `clarify`, `typeset`, `layout`, and the rest) | impeccable | The page's existing cast, tokens, and style are L4 project reality. 10.B still settles conflicts |
+| Product UI: dashboards, settings, app screens, docs (impeccable's Operate or Read mode) | impeccable | taste routes out per Section 7 |
+| The user asks for impeccable's direction round on a marketing page | impeccable picks the direction, then the taste engine builds it | The chosen direction is L3. The layout cast works inside it |
+
+Name the owner in the output header, for example `SKILLS: engine=design-taste-frontend-v3 style=taste-soft companion=impeccable (QC only)`. Never run both processes end to end on one task.
+
+### 10.B Resolved conflicts
+
+Use this table only when both skills are loaded. Each skill keeps its own rule when it runs alone.
+
+| Topic | taste | impeccable | Rule when both are loaded |
+| --- | --- | --- | --- |
+| Animated properties | `transform` and `opacity` only | Reach past them: blur, clip-path, mask | `transform` and `opacity` by default. `filter`, `clip-path`, and `mask` are allowed for one authored moment (usually the hero), on an isolated layer, and collapse under `prefers-reduced-motion` |
+| Eyebrow labels | At most 1 per 3 sections | Banned | Zero by default. One is allowed only when it carries information the heading cannot, such as a real date or a category the reader filters by |
+| Display and body faces | Own avoid list (Inter, Fraunces, Instrument Serif) | Avoid list of training-data defaults (Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader, Syne, Space Grotesk, Space Mono, IBM Plex, Inter as display, DM Sans, DM Serif, Outfit, Plus Jakarta Sans, Instrument Sans) | The union of both lists is the DEFAULT avoid list. Brand tokens (L4) still win |
+| Color strategy | One accent, saturation under 80 percent | Restrained, Committed, Full palette, or Drenched | The active style skill decides. `taste-minimal`: Restrained. `taste-soft` or `taste-brutal`: one accent hue, Committed allowed. No style skill: impeccable's four strategies, with one accent hue locked page-wide |
+| Card radius and elevation | The style skill's scale | 12 to 16px cards, one elevation per card | The style skill's scale (L5). With no style skill, impeccable's numbers |
+| Light or dark | Chosen from the vibe | Chosen from the use scene | Write impeccable's one-sentence use scene, then choose. Both skills accept that answer |
+| Accessibility, security, honesty | HARD | HARD | Where the two state different numbers, the stricter one wins |
+
+### 10.C What this costs
+
+Two full skills in context also crowd out each other's detail. When the owner is the taste engine, do not open impeccable's reference files beyond `craft-floor.md`. When the owner is impeccable, open only the taste files the table above points at.

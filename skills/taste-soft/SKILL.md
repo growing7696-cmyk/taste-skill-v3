@@ -5,7 +5,7 @@ description: Style skill for layered, tactile, premium consumer surfaces. Measur
 
 # taste-soft: Layered Tactile Surface
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD. A brand token or an explicit user instruction beats any DEFAULT, with a logged override.
 
 This is a **style skill**: surface only. The engine owns process.

@@ -38,7 +38,7 @@ Declare the mode in the output header: `STYLE: taste-brutal, MODE: neo`.
 
 This is a **style skill**, so at most one of `taste-minimal`, `taste-soft`, `taste-brutal` is active per build. It decides surface only; the engine still owns process.
 
-It inherits `skills/_core/SKILL.md`: the precedence ladder, the three rule tiers, the accessibility floor, the asset budget, and the verification gates. Its own aesthetic rules are DEFAULT tier, so a brand token or an explicit request beats them, with the override logged in one line.
+It inherits `taste-core` (`skills/_core/SKILL.md` in the repo): the precedence ladder, the three rule tiers, the accessibility floor, the asset budget, and the verification gates. Its own aesthetic rules are DEFAULT tier, so a brand token or an explicit request beats them, with the override logged in one line.
 
 ## The accessibility carve-outs (HARD, both modes)
 

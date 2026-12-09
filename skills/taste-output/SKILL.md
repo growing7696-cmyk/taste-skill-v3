@@ -5,7 +5,7 @@ description: Workflow skill that prevents silent truncation and placeholder-shap
 
 # taste-output: Complete, or Honestly Paused
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 
 Two failures, not one. The obvious one is truncated output: a file that stops with "rest of the code follows the same pattern". The less obvious one is a blanket ban on every `TODO` string, which breaks test fixtures, intentional stubs, and generated code. This version fixes both.

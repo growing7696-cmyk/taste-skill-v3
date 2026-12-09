@@ -79,6 +79,16 @@ Fix the specific failing metric, rebuild, re-measure, and report the delta.
 
 ---
 
+## Running the gates outside this repo
+
+The `npm run verify:*` commands exist only in this repo. In a user's project, run the scripts by path, for example `node <taste-skill-v3>/scripts/verify/screenshots.mjs --url http://localhost:3000`. With no checkout available, use the agent's browser tool instead:
+
+- **G1**: load the page at 390, 768, 1280, and 1536 wide, check `document.documentElement.scrollWidth <= innerWidth + 1`, confirm the primary CTA is inside the first viewport, and look at every screenshot.
+- **G2**: inject axe-core into the page (`axe.run()`) and report serious and critical counts.
+- **G3**: needs Lighthouse. Without it, G3 is DEFERRED.
+
+---
+
 ## When a gate cannot run
 
 This happens: no browser in the sandbox, no network, no dev server, a static file with no host. The required behavior is one line in the output naming the gate and the reason:

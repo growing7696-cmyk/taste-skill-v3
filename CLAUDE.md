@@ -2,9 +2,10 @@
 
 ## The contract comes first (v4)
 
-This project uses the taste skill family. Read `skills/_core/SKILL.md` before the engine. It is short and it decides the questions this file used to answer by reflex.
+This project uses the taste skill family. Read the `taste-core` skill (`skills/_core/SKILL.md` in the taste-skill-v3 repo) before the engine. It is short and it decides the questions this file used to answer by reflex.
 
 - **Rule tiers.** Every aesthetic rule below is DEFAULT tier. A brand token, an installed design system, a repo convention, or an explicit request from the user beats it, and the override gets one logged line: `OVERRIDE: <rule> -> <what> (source: L4, tailwind.config.ts)`. HARD rules are only the accessibility floor, security, licensing, and honesty. Fighting a live design system to satisfy a taste rule makes the project worse.
+- **Companion skills.** If `impeccable` is installed too, taste-core Section 10 decides which skill owns the task and settles their conflicting rules.
 - **One style skill.** At most one of `taste-minimal`, `taste-soft`, `taste-brutal` per build. Never two.
 - **Scope.** Marketing and brand surfaces. Dashboards, dense tables, wizards, settings, and native apps route to a product design system, in one line, before starting.
 - **Asset budget.** NONE for edits and small changes, SPOT (1 to 3) for a new page, SECTION or FULL only on request. Declare it before generating.

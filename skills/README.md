@@ -40,7 +40,7 @@ The build process. Brief inference, three dials, **Layout Casting** (structure c
 Use for: landing pages, portfolios, marketing pages, editorial and launch pages, redesign targets.
 Not for: dashboards, dense tables, wizards, settings, code editors, native apps. Those route out via the scope router.
 
-### `GPT-taste` (`design-taste-frontend-v3`, GPT and Codex packaging)
+### `GPT-taste` (`design-taste-frontend-v3-gpt`, GPT and Codex packaging)
 
 The same engine, packaged for ChatGPT and Codex, with `agents/openai.yaml` and a condensed `SKILL.md` that points at `reference/full-rules.md`. Install this **or** the engine, never both.
 

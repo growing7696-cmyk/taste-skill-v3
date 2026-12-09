@@ -5,7 +5,7 @@ description: Workflow skill for upgrading an existing site or app without breaki
 
 # taste-redesign: Audit, Change, Prove Nothing Broke
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 
 This is a **workflow skill**. It composes with the engine and at most one style skill. In preserve mode it constrains that style skill; see `_core/reference/precedence.md` Section 6.

@@ -5,7 +5,7 @@ description: Export skill that writes a DESIGN.md for Google Stitch from this fa
 
 # taste-stitch: A Brief for Stitch, Plus the Loop That Checks It
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 
 This skill translates the family's rules into Stitch's natural-language design vocabulary and produces a `DESIGN.md`. The previous version stopped there, which leaves two gaps: it depended entirely on Stitch honoring prose rules, with no check, and it asked for perpetual micro-motion on every active component, which is expensive on device and hostile to motion-sensitive users. Both are addressed.
