@@ -820,12 +820,30 @@ If the brief is one of the above, **say so explicitly**, point to the right tool
 
 ---
 
+## 13.5 LOOK AND FIX (v3, Render Before You Judge)
+
+Section 14 is a written self-check. Written checks miss what only shows in pixels: uneven spacing, a hero that technically fits and still reads as a template, an image that looks like stock, a section that repeats the rhythm of the one above. Run this loop on the rendered page before Section 14.
+
+1. **Render and look.** Take full-page screenshots at 1280 and 390 wide, with the agent's browser tool or `npm run verify:screens` when it exists (taste-core Section 6). Open every screenshot and look at it.
+2. **Critique like a design director who has seen a thousand AI-built pages.** List the three spots that look most generated, each with the section, what gives it away, and the fix. Check these first:
+   - Swap the name and logo for a competitor's. Does the page still work? Name the section where it does.
+   - Is any image generic stock, a random placeholder, or unrelated to the product?
+   - Does the copy say anything only this product could say?
+   - Do two adjacent sections share one rhythm (heading, paragraph, grid of equal cells)?
+   - Is spacing uneven, is anything misaligned, does anything overflow at 390?
+   - Was a recommendation from this file (a suggested font, palette, or hero paradigm) picked by reflex, with no reason from the brief? A recommendation picked by reflex is the next template.
+3. **Fix all three, render again, look again.**
+4. **Stop after two rounds,** or sooner when a round finds nothing worth fixing. Report each round in a few lines: what it found, what changed.
+
+With no way to render (no browser, no server), say so and label the page DRAFT. Never describe the look of a page you have not seen.
+
 ## 14. FINAL PRE-FLIGHT CHECK
 
 Run this matrix before outputting code. This is the last filter.
 
 **THIS IS NOT OPTIONAL. Run every box. If any box fails, the output is not done.**
 
+- [ ] **Look and fix (v3, Section 13.5)**: page rendered, screenshots at 1280 and 390 actually opened, up to two critique rounds run and reported?
 - [ ] **Brief inference** declared (Section 0.B one-liner)?
 - [ ] **Dial values** explicit and reasoned from the brief, not silently using baseline?
 - [ ] **LAYOUT CAST posted (v3, Section 1.5)**: section list written before markup, each section assigned a layout family, no family used twice?

@@ -211,6 +211,7 @@ Open a block file before using that block. Adapt copy, tokens, layout scale, mot
 
 Before calling a page done:
 
+- First, look and fix: render the page, open screenshots at 1280 and 390, fix the three spots that look most AI-generated, and repeat once at most. The loop is in [reference/full-rules.md](reference/full-rules.md) Section 13.5. With no way to render, label the page DRAFT.
 - For DRAFT fidelity: verify the design read, dials, cast, responsive layout, visible copy, obvious accessibility issues, and no major AI tells.
 - For FINAL fidelity: run the complete matrix in [reference/full-rules.md](reference/full-rules.md), including UX writing, XSS guardrails, reduced motion, dark mode, mobile collapse, image rendering, and page-level consistency.
 - For FINAL web builds: run a production build and Lighthouse when the environment allows it. Target Performance >= 90 and Accessibility, Best Practices, SEO >= 95. Report real numbers. If Lighthouse cannot run, say so plainly and list the deferred verification.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- Engine Section 13.5, Look and Fix: render the page, open screenshots at 1280 and 390, fix the three spots that look most AI-generated, two rounds at most, before the written pre-flight. Mirrored in the GPT package and `taste-brutal`, and added as a pre-flight box.
+- `prompts/greenfield.md` asks for real material (facts only the product can claim, real assets, real voice), references with the one thing to take from each, and a signature moment, and runs the look-and-fix step.
+
 ### Fixed
 
 - Running next to `impeccable` no longer degrades output. `taste-core` Section 10 names one owner per task and resolves the rules the two skills contradict (animated properties, eyebrows, font avoid lists, color strategy, radius, light or dark).
