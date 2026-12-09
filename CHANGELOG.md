@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Running next to `impeccable` no longer degrades output. `taste-core` Section 10 names one owner per task and resolves the rules the two skills contradict (animated properties, eyebrows, font avoid lists, color strategy, radius, light or dark).
+- The GPT and Codex package now installs as `design-taste-frontend-v3-gpt`. It shared the engine's name, so `--skill design-taste-frontend-v3` could install it into Claude Code. `npm run check` now fails on any duplicate skill name.
+- Skills reference `taste-core` by its installed name; `skills/_core/...` paths do not exist after install.
+- Verification gates explain how to run outside this repo, where `npm run verify:*` does not exist.
+- Removed Outfit, Playfair Display, Cormorant Garamond, and IBM Plex Mono from the engine's suggested faces.
+
 ## v4.0.0
 
 The release that turns a set of separate opinionated skills into one governed family.

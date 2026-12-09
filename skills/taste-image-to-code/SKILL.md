@@ -5,7 +5,7 @@ description: Workflow skill for building a page from a visual reference. Image g
 
 # taste-image-to-code: Reference First, When a Reference Is Worth It
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 
 The previous version of this workflow made "generate images, analyze them, then implement" mandatory for every visually important task. That is right for a new visual direction and badly wrong for a padding fix, a design-system project, or an accessibility pass. This version keeps the method and gates the cost.

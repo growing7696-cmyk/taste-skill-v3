@@ -2,7 +2,7 @@
 
 ## The contract comes first (v4)
 
-This project uses `taste-brutal`, a **style skill** in the taste family. Read `skills/_core/SKILL.md` before this file. It is short and it settles what this file used to answer by reflex.
+This project uses `taste-brutal`, a **style skill** in the taste family. Read the `taste-core` skill (`skills/_core/SKILL.md` in the taste-skill-v3 repo) before this file. It is short and it settles what this file used to answer by reflex.
 
 - **Pick a mode and commit.** `MODE: neo` (loud, flat, fluorescent, poster-like) or `MODE: industrial` (Swiss print meets tactical telemetry). Never mix substrates or blend the type systems. Declare it: `STYLE: taste-brutal, MODE: neo`. Industrial spec is in `skills/taste-brutal/reference/modes.md`.
 - **One style skill only.** Never load `taste-minimal` or `taste-soft` alongside this.

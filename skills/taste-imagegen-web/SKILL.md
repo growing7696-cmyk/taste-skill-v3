@@ -5,7 +5,7 @@ description: Asset skill for generating website design references. Volume is bud
 
 # taste-imagegen-web: Budgeted Web Comps That Can Be Built
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 
 The previous version of this skill required one horizontal image per section, always, no exceptions, with a landing page defaulting to eight or more. That produces good-looking sets and three real problems: cost and quota on tasks that never needed it, wide-only framing that hides every mobile layout failure, and comps that no one can implement because a picture is not a spec.

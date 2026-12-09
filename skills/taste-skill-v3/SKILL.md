@@ -14,15 +14,17 @@ description: Anti-slop frontend skill for landing pages, portfolios, and redesig
 
 ## CONTRACT (inherited from `taste-core`)
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates. Read that file first. It is short, and it settles the questions this file used to answer by reflex.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates. Read that file first. It is short, and it settles the questions this file used to answer by reflex.
 
 **Rule tiers.** Every rule below is **DEFAULT tier** unless it is marked HARD. A DEFAULT rule is correct until an explicit user instruction (L3) or existing project reality (L4: brand tokens, an installed design system, repo conventions) says otherwise, at which point the project wins and the override is logged in one line. The HARD rules are the accessibility floor, the security guardrails in Section 6.5, licensing, and the honesty rules. Aesthetic bans are never HARD.
 
 **Style layer.** This file is the engine: design read, dials, layout cast, pre-flight. Surface (color, depth, corner, motion feel) belongs to at most one style skill: `taste-minimal`, `taste-soft`, or `taste-brutal`. Never load two.
 
-**Scope.** Marketing and brand surfaces only. Dashboards, dense data tables, wizards, settings, code editors, and native apps route to a product design system. Product systems are named in this file only to route work away from it, never as a licence to build product UI with these rules. See `skills/_core/reference/scope-router.md`.
+**Other design skills.** If `impeccable` or another skill with its own full design process is also loaded, read taste-core Section 10 before the design read: it names one owner for the task and settles the rules the two disagree on.
 
-**Asset budget.** Image generation is budgeted, not mandated: NONE for edits and small changes, SPOT (1 to 3) as the default for a new page, SECTION or FULL only when the user asks. Declare it before generating. See `skills/_core/reference/asset-budget.md`.
+**Scope.** Marketing and brand surfaces only. Dashboards, dense data tables, wizards, settings, code editors, and native apps route to a product design system. Product systems are named in this file only to route work away from it, never as a licence to build product UI with these rules. See `taste-core/reference/scope-router.md`.
+
+**Asset budget.** Image generation is budgeted, not mandated: NONE for edits and small changes, SPOT (1 to 3) as the default for a new page, SECTION or FULL only when the user asks. Declare it before generating. See `taste-core/reference/asset-budget.md`.
 
 **Verification.** The written pre-flight is necessary and not sufficient. Runnable gates: `npm run verify:screens` (responsive), `npm run verify:a11y` (zero critical, zero serious), and on FINAL builds `npm run verify:lighthouse`. A gate that cannot run is reported as DEFERRED. Claiming a score you did not measure is a HARD violation.
 
@@ -318,9 +320,9 @@ LLMs default to clichés. Override these defaults proactively. Each rule has a c
 * **Display / Headlines:** Default `text-4xl md:text-6xl tracking-tighter leading-none`.
 * **Body / Paragraphs:** Default `text-base text-gray-600 leading-relaxed max-w-[65ch]`.
 * **Sans font choice:**
-  * **Discouraged as default:** `Inter`. Pick `Geist`, `Outfit`, `Cabinet Grotesk`, `Satoshi`, or a brand-appropriate serif first.
+  * **Discouraged as default:** `Inter`. Pick `Geist`, `Cabinet Grotesk`, `Satoshi`, or a brand-appropriate serif first.
   * **Override:** Inter is acceptable when the user explicitly asks for a neutral / standard / Linear-style feel, or when the brief is a public-sector / accessibility-first site.
-* **Pairings to know:** `Geist` + `Geist Mono`, `Satoshi` + `JetBrains Mono`, `Cabinet Grotesk` + `Inter Tight`, `GT America` + `IBM Plex Mono`.
+* **Pairings to know:** `Geist` + `Geist Mono`, `Satoshi` + `JetBrains Mono`, `Cabinet Grotesk` + `Inter Tight`, `GT America` + `GT America Mono`.
 
 * **SERIF DISCIPLINE (VERY DISCOURAGED AS DEFAULT):**
   * Serif is **very discouraged as the default font for any project.** "It feels creative / premium / editorial" is NOT a reason to reach for serif. The agent's default mental model that "creative brief = serif" is the single most-tested AI tell in production rounds.
@@ -330,7 +332,7 @@ LLMs default to clichés. Override these defaults proactively. Each rule has a c
   * For everything else (creative agency, design studio, modern brand, premium consumer, portfolio, lifestyle), **default sans-serif display** (Geist Display, ABC Diatype, Söhne Breit, Cabinet Grotesk Display, Migra Sans, GT Walsheim, Inter Display, PP Neue Montreal). Sans display fonts are not "boring". They are the default for the same reason black is the default in fashion.
   * **EMPHASIS RULE (related):** When you want to emphasize a word within a headline (the kinetic "and `spatial` design" type move), use **italic or bold of the SAME font**. Do NOT inject a random serif word into a sans headline (or vice versa) just to add visual interest. Mixed-family emphasis is amateur. Italic/bold emphasis in the same family is the right move.
   * **Specifically BANNED as defaults:** `Fraunces` and `Instrument_Serif` (the two LLM-favorite display serifs).
-  * **If a serif is justified** (rare, per the above), rotate from this pool, do NOT reuse the same serif across consecutive projects: PP Editorial New, GT Sectra Display, Cardinal Grotesque, Reckless Neue, Tiempos Headline, Recoleta, Cormorant Garamond, Playfair Display, EB Garamond, IvyPresto, Migra, Editorial Old, Saol Display, Söhne Breit Kursiv, Domaine Display, Canela, Schnyder, Tobias, NB Architekt, ITC Galliard.
+  * **If a serif is justified** (rare, per the above), rotate from this pool, do NOT reuse the same serif across consecutive projects: PP Editorial New, GT Sectra Display, Cardinal Grotesque, Reckless Neue, Tiempos Headline, Recoleta, EB Garamond, IvyPresto, Migra, Editorial Old, Saol Display, Söhne Breit Kursiv, Domaine Display, Canela, Schnyder, Tobias, NB Architekt, ITC Galliard.
 
 * **ITALIC DESCENDER CLEARANCE (mandatory):** When italic is used in display type and the word contains a descender letter (`y g j p q`), `leading-[1]` or `leading-none` will clip the descender. Use `leading-[1.1]` minimum and add `pb-1` or `mb-1` reserve on the wrapping element. Audit every italic word in display headlines before shipping.
 
@@ -416,7 +418,7 @@ LLMs default to "static successful state only." Always implement full cycles:
 
 Landing pages and portfolios are **visual products**. Text-only pages with fake-screenshot divs are slop.
 
-**Budget first (see `skills/_core/reference/asset-budget.md`).** Declare NONE, SPOT, SECTION, or FULL before generating anything. NONE is the default for edits, bug fixes, copy changes, accessibility work, performance work, and any project that already has an asset library or a design system. SPOT (1 to 3 images) is the default for a new page. SECTION and FULL happen only when the user asks for a visual direction pass or a comp set. Never escalate silently, and never generate for a small change.
+**Budget first (see `taste-core/reference/asset-budget.md`).** Declare NONE, SPOT, SECTION, or FULL before generating anything. NONE is the default for edits, bug fixes, copy changes, accessibility work, performance work, and any project that already has an asset library or a design system. SPOT (1 to 3 images) is the default for a new page. SECTION and FULL happen only when the user asks for a visual direction pass or a comp set. Never escalate silently, and never generate for a small change.
 
 **HARD**: no critical text is ever baked into a generated image: no value proposition, price, CTA label, navigation, or legal text. The image carries composition and mood; real text lives in markup.
 
@@ -814,7 +816,7 @@ This skill is NOT for:
 
 If the brief is one of the above, **say so explicitly**, point to the right tool, and only apply this skill's marketing-page / about-page / landing-page parts to the surfaces where they apply.
 
-**Why product design systems are named in this file at all.** They exist here for exactly one purpose: routing a task away from this skill. Naming Fluent, Carbon, Atlassian, or Polaris is never permission to build a dashboard with these rules. If any passage in this file reads like guidance for building product UI, treat it as a scope leak and fall back to `skills/_core/reference/scope-router.md`.
+**Why product design systems are named in this file at all.** They exist here for exactly one purpose: routing a task away from this skill. Naming Fluent, Carbon, Atlassian, or Polaris is never permission to build a dashboard with these rules. If any passage in this file reads like guidance for building product UI, treat it as a scope leak and fall back to `taste-core/reference/scope-router.md`.
 
 ---
 

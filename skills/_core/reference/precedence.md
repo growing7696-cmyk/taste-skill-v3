@@ -95,3 +95,11 @@ In overhaul mode, structure is explicitly released by the user (L3), and the sty
 ## 7. Nothing in the ladder settles it
 
 Then it is a real design choice, not a rule conflict. Make it, state it in one line with the reason, and move on. The ladder exists to end arguments about rules, not to remove judgement.
+
+---
+
+## 8. Another full design skill is loaded
+
+**Case.** `impeccable` is installed. The user asks for a landing page. impeccable wants to ask discovery questions and roll a direction; the engine wants a design read, dials, and a layout cast. impeccable bans eyebrows outright; the engine allows one per three sections.
+
+**Resolution.** This is not a ladder question: both are skills, neither is the user or the project. `SKILL.md` Section 10 settles it. A marketing page is owned by the engine, impeccable runs as a QC list only, and the conflict table picks one rule per topic (here: zero eyebrows by default). Name the owner in the header: `companion=impeccable (QC only)`.

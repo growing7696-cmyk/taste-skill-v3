@@ -1,5 +1,5 @@
 ---
-name: design-taste-frontend-v3
+name: design-taste-frontend-v3-gpt
 description: Use for building or redesigning visually distinctive landing pages, portfolios, marketing sites, and editorial brand pages. Triggers on frontend visual design, anti-slop UI, layout casting, design variants, or page redesign requests; not for dashboards, admin panels, dense data tables, wizards, code editors, or native mobile apps.
 metadata:
   short-description: Anti-slop frontend design for landing pages, portfolios, and redesigns.
@@ -15,15 +15,17 @@ This skill is not a general product-UI system. If the task is primarily a dashbo
 
 ## CONTRACT (inherited from `taste-core`)
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates. Read that file first. It is short, and it settles the questions this file used to answer by reflex.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates. Read that file first. It is short, and it settles the questions this file used to answer by reflex.
 
 **Rule tiers.** Every rule below is **DEFAULT tier** unless it is marked HARD. A DEFAULT rule is correct until an explicit user instruction (L3) or existing project reality (L4: brand tokens, an installed design system, repo conventions) says otherwise, at which point the project wins and the override is logged in one line. The HARD rules are the accessibility floor, the security guardrails in Section 6.5, licensing, and the honesty rules. Aesthetic bans are never HARD.
 
 **Style layer.** This file is the engine: design read, dials, layout cast, pre-flight. Surface (color, depth, corner, motion feel) belongs to at most one style skill: `taste-minimal`, `taste-soft`, or `taste-brutal`. Never load two.
 
-**Scope.** Marketing and brand surfaces only. Dashboards, dense data tables, wizards, settings, code editors, and native apps route to a product design system. Product systems are named in this file only to route work away from it, never as a licence to build product UI with these rules. See `skills/_core/reference/scope-router.md`.
+**Other design skills.** If `impeccable` or another skill with its own full design process is also loaded, read taste-core Section 10 before the design read: it names one owner for the task and settles the rules the two disagree on.
 
-**Asset budget.** Image generation is budgeted, not mandated: NONE for edits and small changes, SPOT (1 to 3) as the default for a new page, SECTION or FULL only when the user asks. Declare it before generating. See `skills/_core/reference/asset-budget.md`.
+**Scope.** Marketing and brand surfaces only. Dashboards, dense data tables, wizards, settings, code editors, and native apps route to a product design system. Product systems are named in this file only to route work away from it, never as a licence to build product UI with these rules. See `taste-core/reference/scope-router.md`.
+
+**Asset budget.** Image generation is budgeted, not mandated: NONE for edits and small changes, SPOT (1 to 3) as the default for a new page, SECTION or FULL only when the user asks. Declare it before generating. See `taste-core/reference/asset-budget.md`.
 
 **Verification.** The written pre-flight is necessary and not sufficient. Runnable gates: `npm run verify:screens` (responsive), `npm run verify:a11y` (zero critical, zero serious), and on FINAL builds `npm run verify:lighthouse`. A gate that cannot run is reported as DEFERRED. Claiming a score you did not measure is a HARD violation.
 

@@ -129,8 +129,10 @@ npx playwright install chromium
 ## Installing
 
 ```bash
-npx skills add https://github.com/growing7696-cmyk/taste-skill-v3 --skill "design-taste-frontend-v3"
+npx skills add https://github.com/growing7696-cmyk/taste-skill-v3 --skill "design-taste-frontend-v3" --skill "taste-core"
 ```
+
+For ChatGPT or Codex, install `design-taste-frontend-v3-gpt` instead of `design-taste-frontend-v3`. The two used to share one name, so an install by name could pick the GPT package for Claude Code.
 
 Install `taste-core` alongside it. The engine assumes the contract is present; without it, every rule falls back to PREFERENCE.
 

@@ -5,7 +5,7 @@ description: Style skill for flat, editorial, document-style interfaces. Warm mo
 
 # taste-minimal: Flat Editorial Surface
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD. A brand token or an explicit user instruction beats any DEFAULT, with a logged override.
 
 This is a **style skill**. It decides surface: color, type, depth, corner, motion feel. It does not decide process. The engine (`design-taste-frontend-v3`) still owns the design read, the dials, the layout cast, and the pre-flight.

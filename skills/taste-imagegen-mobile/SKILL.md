@@ -5,7 +5,7 @@ description: Asset skill for generating mobile app screen concepts and flows. Bu
 
 # taste-imagegen-mobile: Screens That Convert Into a Build
 
-Inherits `skills/_core/SKILL.md`: precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
+Inherits `taste-core` (`skills/_core/SKILL.md` in the repo): precedence ladder, rule tiers, accessibility floor, asset budget, verification gates.
 Rules below are DEFAULT tier unless marked HARD.
 
 The previous version was strong on safe areas, flow consistency, and platform awareness, and weak in two places: it pushed toward generating many screens, which burns quota and makes consistency harder, and it stopped at pictures, with no bridge to tokens and specs. Both are fixed here.
