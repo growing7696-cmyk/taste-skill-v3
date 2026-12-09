@@ -7,6 +7,7 @@
 - Engine Section 13.5, Look and Fix: render the page, open screenshots at 1280 and 390, fix the three spots that look most AI-generated, two rounds at most, before the written pre-flight. Mirrored in the GPT package and `taste-brutal`, and added as a pre-flight box.
 - `prompts/greenfield.md` asks for real material (facts only the product can claim, real assets, real voice), references with the one thing to take from each, and a signature moment, and runs the look-and-fix step.
 - `prompts/redesign.md` asks what makes the brand recognizable today plus the same real material and references, captures before screenshots in the audit, and runs look-and-fix against them.
+- `prompts/variants-and-perf.md` asks for the same real material, compares the three drafts by screenshot, runs one look-and-fix round per draft, and a full one on the chosen variant.
 
 ### Fixed
 
